@@ -17,4 +17,4 @@ PWA estático (Vite + JS puro) de diagnóstico de prontidão ECA Digital/Guia AN
 ## Baseline
 Seções 1 + 3 (site estático/PWA) da baseline A1–A54; itens de servidor/banco são N/A por não haver servidor — registrado aqui, sem exceção de item aplicável. Console totalmente silencioso (A39) verificado em CI e ao vivo.
 
-- **Canary A49:** tentativa única de geração em 13/12/2026 não concluiu (serviço interrompido, sem URL gerada) — registrado como evidência; nenhuma URL canary foi acessada.
+- **Canary token (A49) PLANTADA 13/12/2026:** https://canarytokens.com/traffic/gfu13smdiivc0tkjyp9sr63is/index.html — alerta para o e-mail de monitoramento do mantenedor se acessada. Tipo URL (nunca credencial); nunca acessada por nós.
