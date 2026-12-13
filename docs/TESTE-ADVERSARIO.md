@@ -1,0 +1,2 @@
+# Teste adversário (A54 — método security-audit)
+Recon: superfície = importação JSON, nome de empresa, respostas. Caça: XSS (textContent + textoSeguro + CSP), JSON hostil (schema + fuzz), score fora da faixa (invariantes no fuzz/testes), clickjacking (frame-buster). Cético: tentou furar score com valores inválidos/n/a e importação com 21 empresas — rejeitado/ignorado conforme testes. Achados confirmados: nenhum aberto na v1.0.0.
