@@ -7,7 +7,7 @@ function carregar(){
   try{ const bruto=localStorage.getItem(CHAVE); if(bruto){ const v=validarImportacao(JSON.parse(bruto)); if(v.ok&&v.empresas.length) return v.empresas; } }catch{ /* dado local corrompido: volta ao demo */ }
   return structuredClone(EMPRESAS_DEMO);
 }
-function salvar(){ try{ localStorage.setItem(CHAVE,exportarJSON(empresas)); }catch{ /* armazenamento cheio/indisponível: segue em memória */ } }
+function salvar(){ try{ localStorage.setItem(CHAVE,exportarJSON(empresas)); }catch{ toast('Não consegui salvar neste aparelho (armazenamento cheio/indisponível). Exporte o JSON.'); } }
 function atual(){ return empresas.find(e=>e.id===atualId)??empresas[0]; }
 const app=document.getElementById('app');
 function el(tag,classe,texto){ const n=document.createElement(tag); if(classe)n.className=classe; if(texto!==undefined)n.textContent=texto; return n; }
@@ -39,7 +39,7 @@ function resumo(){
   const e=atual(); const s=calcularScore(e.respostas); const nivel=nivelProntidao(s.score,s.cobertura); const plano=planoDeAcao(e.respostas);
   const grade=el('div','grade');
   const c1=el('div','cartao'); c1.append(el('h3',null,'Score de prontidão'),el('div','numero',`${s.score}/100`));
-  const barra=el('div','barra'); const fill=el('i'); fill.style.width=s.score+'%'; barra.append(fill); c1.append(barra,el('p',null,`${nivel.rotulo} — ${nivel.descricao}`));
+  const barra=el('div','barra'); barra.setAttribute('role','progressbar'); barra.setAttribute('aria-valuenow',String(s.score)); barra.setAttribute('aria-valuemin','0'); barra.setAttribute('aria-valuemax','100'); const fill=el('i'); fill.style.width=s.score+'%'; barra.append(fill); c1.append(barra,el('p',null,`${nivel.rotulo} — ${nivel.descricao}`));
   const c2=el('div','cartao'); c2.append(el('h3',null,'Cobertura do diagnóstico'),el('div','numero',`${s.cobertura}%`),el('p',null,`${s.respondidas} de ${s.total} perguntas respondidas. Risco-base do serviço: ${riscoDoServico(e.tipo)}.`));
   const c3=el('div','cartao'); c3.append(el('h3',null,'Prazo final'),el('div','numero',plano.diasAtePrazo>=0?`${plano.diasAtePrazo} dias`:'vencido'),el('p',null,'Adaptação até 17/03/2027; fiscalização específica da aferição a partir de 18/03/2027 (Guia ANPD, 09/12/2026).'));
   grade.append(c1,c2,c3);
@@ -61,7 +61,7 @@ function questionario(){
     for(const v of ['sim','parcial','nao','na']){
       const b=el('button',null,nomes[v]); b.type='button'; b.setAttribute('aria-pressed',String(e.respostas[p.id]===v));
       b.dataset.pergunta=p.id; b.dataset.valor=v;
-      b.addEventListener('click',()=>{ e.respostas[p.id]=v; salvar(); render(); });
+      b.addEventListener('click',()=>{ e.respostas[p.id]=v; salvar(); render(); document.querySelector(`button[data-pergunta="${p.id}"][data-valor="${v}"]`)?.focus(); });
       ops.append(b);
     }
     box.append(ops); sec.append(box);
@@ -82,9 +82,9 @@ function gapsEExportar(){
   const b3=el('button',null,'Exportar empresas (JSON)'); b3.addEventListener('click',()=>baixar('idade-pronta.json',exportarJSON(empresas),'application/json'));
   botoes.append(b1,b2,b3); sec.append(botoes);
   const lab=el('label',null,'Importar JSON exportado'); lab.htmlFor='importar'; sec.append(lab);
-  const ta=el('textarea'); ta.id='importar'; ta.placeholder='Cole aqui o JSON exportado…'; sec.append(ta);
+  const ta=el('textarea'); ta.id='importar'; ta.maxLength=200000; ta.placeholder='Cole aqui o JSON exportado…'; sec.append(ta);
   const b4=el('button',null,'Importar');
-  b4.addEventListener('click',()=>{ try{ const v=validarImportacao(JSON.parse(ta.value)); if(!v.ok){toast(v.erro);return;} empresas=v.empresas; atualId=empresas[0]?.id; salvar(); render(); toast('Importação concluída.'); }catch{ toast('JSON inválido.'); } });
+  b4.addEventListener('click',()=>{ if(ta.value.length>200000){toast('Arquivo muito grande (máx. 200 mil caracteres).');return;} let obj; try{ obj=JSON.parse(ta.value); }catch{ toast('JSON inválido.'); return; } const v=validarImportacao(obj); if(!v.ok){toast(v.erro);return;} if(!confirm('Importar substitui as empresas atuais deste aparelho. Continuar?'))return; empresas=v.empresas; atualId=empresas[0]?.id; salvar(); render(); toast('Importação concluída.'); });
   sec.append(el('p')); sec.lastChild.append(b4);
   return sec;
 }

@@ -68,7 +68,8 @@ export function calcularScore(respostas){
 }
 export function nivelProntidao(score,cobertura){
   if(cobertura<50) return {id:'incompleto',rotulo:'Diagnóstico incompleto',descricao:'Responda ao menos metade das perguntas para um retrato confiável.'};
-  if(score>=85) return {id:'pronto',rotulo:'Pronto para a fiscalização',descricao:'Manter evidências, testes e revisão contínua até 17/03/2027.'};
+  if(score>=85&&cobertura>=80) return {id:'pronto',rotulo:'Pronto para a fiscalização',descricao:'Manter evidências, testes e revisão contínua até 17/03/2027.'};
+  if(score>=85) return {id:'avancado',rotulo:'Avançado, com gaps',descricao:'Score alto, mas cobertura abaixo de 80%: responda o restante (inclusive os "não se aplica") antes de se declarar pronto.'};
   if(score>=60) return {id:'avancado',rotulo:'Avançado, com gaps',descricao:'Feche os gaps restantes antes de 17/03/2027.'};
   if(score>=35) return {id:'em-andamento',rotulo:'Em andamento',descricao:'Há base, mas itens críticos ainda faltam.'};
   return {id:'critico',rotulo:'Crítico — começar já',descricao:'Sem os fundamentos, o risco na fiscalização a partir de 18/03/2027 é alto.'};
@@ -106,7 +107,7 @@ export function gerarChecklist(empresa,tipoId,respostas){
     itens:PERGUNTAS.map(p=>({id:p.id,pergunta:p.texto,status:r[p.id]??'sem-resposta',acao:p.acao,dimensao:p.dim})) };
 }
 export function checklistMarkdown(c){
-  const linhas=[`# Checklist de prontidão — ${c.empresa}`,'',`- Serviço: ${c.tipo} (risco-base: ${c.riscoBase})`,`- Score: ${c.score}/100 · Cobertura: ${c.cobertura}% · Nível: ${c.nivel}`,`- Prazo de adaptação: ${c.prazoFinal} · Fiscalização específica a partir de ${FISCALIZACAO}`,'','> Diagnóstico orientativo — não é parecer jurídico. Fonte: Guia ANPD de aferição de idade (09/12/2026).',''];
+  const linhas=[`# Checklist de prontidão — ${String(c.empresa).replace(/([\[\]()\\*_#`])/g,'\\$1')}`,'',`- Serviço: ${c.tipo} (risco-base: ${c.riscoBase})`,`- Score: ${c.score}/100 · Cobertura: ${c.cobertura}% · Nível: ${c.nivel}`,`- Prazo de adaptação: ${c.prazoFinal} · Fiscalização específica a partir de ${FISCALIZACAO}`,'','> Diagnóstico orientativo — não é parecer jurídico. Fonte: Guia ANPD de aferição de idade (09/12/2026).',''];
   for(const i of c.itens) linhas.push(`- [${i.status==='sim'?'x':' '}] (${i.status}) ${i.pergunta}`+(i.status==='sim'?'':`\n  - Ação: ${i.acao}`));
   return linhas.join('\n')+'\n';
 }
@@ -121,12 +122,14 @@ export function textoSeguro(v,max=200){
 export function validarImportacao(obj){
   if(!obj||typeof obj!=='object'||Array.isArray(obj)) return {ok:false,erro:'Arquivo inválido: esperado um objeto JSON.'};
   if(obj.versao!==1) return {ok:false,erro:'Versão de exportação não suportada.'};
-  if(!Array.isArray(obj.empresas)||obj.empresas.length>20) return {ok:false,erro:'Lista de empresas inválida (máx. 20).'};
+  if(!Array.isArray(obj.empresas)||obj.empresas.length===0||obj.empresas.length>20) return {ok:false,erro:'Lista de empresas inválida (1 a 20).'};
   const empresas=[];
   for(const e of obj.empresas){
     if(!e||typeof e!=='object') return {ok:false,erro:'Empresa inválida na importação.'};
     const nome=textoSeguro(e.nome,80); if(!nome) return {ok:false,erro:'Empresa sem nome.'};
-    empresas.push({id:textoSeguro(e.id,40)||('emp-'+empresas.length),nome,tipo:tipoValido(e.tipo)?e.tipo:'outro',respostas:normalizarRespostas(e.respostas)});
+    let id=textoSeguro(e.id,40)||('emp-'+empresas.length);
+    if(empresas.some(x=>x.id===id)) id=id+'-'+empresas.length;
+    empresas.push({id,nome,tipo:tipoValido(e.tipo)?e.tipo:'outro',respostas:normalizarRespostas(e.respostas)});
   }
   return {ok:true,empresas};
 }

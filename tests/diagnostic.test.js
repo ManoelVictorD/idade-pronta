@@ -44,3 +44,25 @@ describe('tipos e importação',()=>{
   it('normalizar ignora lixo',()=>expect(normalizarRespostas({q1:'sim',q2:42})).toEqual({q1:'sim'}));
   it('textoSeguro corta e limpa',()=>{expect(textoSeguro('a<b>c',10)).toBe('abc');expect(textoSeguro(42)).toBe('');});
 });
+
+// Auditoria 13/12: regressões I1/I2/I4/I5
+describe('auditoria 13/12',()=>{
+  it('importação com lista vazia é rejeitada (I1)',()=>{
+    expect(validarImportacao({versao:1,empresas:[]}).ok).toBe(false);
+  });
+  it('ids duplicados são regenerados (I2)',()=>{
+    const v=validarImportacao({versao:1,empresas:[
+      {id:'x',nome:'A',tipo:'outro',respostas:{}},
+      {id:'x',nome:'B',tipo:'outro',respostas:{}}]});
+    expect(v.ok).toBe(true);
+    expect(new Set(v.empresas.map(e=>e.id)).size).toBe(2);
+  });
+  it('score 100 com cobertura 50 não é "pronto" (I5)',()=>{
+    expect(nivelProntidao(100,50).id).not.toBe('pronto');
+    expect(nivelProntidao(100,80).id).toBe('pronto');
+  });
+  it('nome com link markdown sai escapado no checklist (I4)',()=>{
+    const c=gerarChecklist('[Pague aqui](https://golpe.example)','outro',{});
+    expect(checklistMarkdown(c)).not.toContain('[Pague aqui](https://golpe.example)');
+  });
+});
