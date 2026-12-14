@@ -54,3 +54,6 @@ npm run build   # Vite → dist/
 Segurança: ver [SECURITY.md](SECURITY.md) e [THREAT-MODEL.md](THREAT-MODEL.md). Licença MIT.
 
 - **Canary token (A49):** tripwire de detecção — https://canarytokens.com/traffic/gfu13smdiivc0tkjyp9sr63is/index.html — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor. Tipo URL, nunca credencial; a URL nunca é acessada por nós.
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).

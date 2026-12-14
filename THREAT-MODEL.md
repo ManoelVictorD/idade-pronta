@@ -51,7 +51,7 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 | 8 | Phishing/deepfake IA (humano) | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 9 | Segredo vazado | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 10 | Crypto fraca/JWT | N/A | superfície inexistente neste repo (auth/backend) — nunca por improbabilidade |
-| 11 | Desserialização/upload/path traversal | N/A | superfície inexistente neste repo (backend/desktop/mcp) — nunca por improbabilidade |
+| 11 | Desserialização/upload/path traversal | aplicável | importação JSON colado/localStorage é desserialização não confiável: teto 200k, schema manual estrito, teto 20 empresas (`src/main.js:85-87`, `src/lib/diagnostic.js:122-135`); teste adversário/fuzz em `tests/`+`scripts/fuzz.mjs` |
 | 12 | XXE/zip-slip | N/A | superfície inexistente neste repo (backend/desktop) — nunca por improbabilidade |
 | 13 | Rate limit/custo/DoS | N/A | superfície inexistente neste repo (backend/ia/mcp) — nunca por improbabilidade |
 | 14 | Prompt injection | N/A | superfície inexistente neste repo (ia/mcp) — nunca por improbabilidade |
@@ -69,7 +69,7 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 | 26 | Desktop auto-update/segredo binário | N/A | superfície inexistente neste repo (desktop) — nunca por improbabilidade |
 | 27 | Insider/offboarding | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 28 | Físico: tela/dispositivo | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 29 | Privacidade/LGPD/RIPD | N/A | superfície inexistente neste repo (auth/backend/dados) — nunca por improbabilidade |
+| 29 | Privacidade/LGPD/RIPD | aplicável | dado local de empresas (nome/respostas) em localStorage/export-import JSON (`src/main.js:7,10,82-85`, `src/lib/diagnostic.js:122-138`): minimização (só nome/tipo/respostas, teto 20 empresas), sem envio a servidor, sem dado de criança; detecção: revisão de export; teste: `tests/` importação fail-closed + fuzz `scripts/fuzz.mjs` |
 | 30 | Webhook replay/pagamento | N/A | superfície inexistente neste repo (pagamento) — nunca por improbabilidade |
 | 31 | Race/TOCTOU | N/A | superfície inexistente neste repo (auth/backend) — nunca por improbabilidade |
 | 32 | DNS takeover/email spoof | aplicável | controles da baseline + evidência em CI (ver acima) |
@@ -78,6 +78,6 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 | 35 | Malware que chama LLM/agente atacante | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 36 | Data poisoning/backdoor | N/A | superfície inexistente neste repo (ia/ml) — nunca por improbabilidade |
 | 37 | Roubo de modelo/inferência | N/A | superfície inexistente neste repo (ia) — nunca por improbabilidade |
-| 38 | Backup/ransomware/restore | N/A | superfície inexistente neste repo (backend/dados) — nunca por improbabilidade |
+| 38 | Backup/ransomware/restore | aplicável | backup/restore = export/import JSON local validado (`src/lib/diagnostic.js:122-138`, teto 200k em `src/main.js:85`); sem servidor/ransomware de backend; restore corrompido cai no demo sem quebrar (`src/main.js:7`); teste de importação em `tests/` |
 | 39 | Log forjado/ausente | N/A | superfície inexistente neste repo (auth/backend) — nunca por improbabilidade |
 | 40 | Licença/acessibilidade/performance | aplicável | controles da baseline + evidência em CI (ver acima) |
