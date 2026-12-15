@@ -128,7 +128,7 @@ export function validarImportacao(obj){
     if(!e||typeof e!=='object') return {ok:false,erro:'Empresa inválida na importação.'};
     const nome=textoSeguro(e.nome,80); if(!nome) return {ok:false,erro:'Empresa sem nome.'};
     let id=textoSeguro(e.id,40)||('emp-'+empresas.length);
-    if(empresas.some(x=>x.id===id)) id=id+'-'+empresas.length;
+    const baseId=id; let sufixo=1; while(empresas.some(x=>x.id===id)) id=baseId+'-'+(++sufixo);
     empresas.push({id,nome,tipo:tipoValido(e.tipo)?e.tipo:'outro',respostas:normalizarRespostas(e.respostas)});
   }
   return {ok:true,empresas};

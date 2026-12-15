@@ -98,7 +98,7 @@ function paginaDiagnostico(){
 function paginaPlano(){
   const e=atual(); const plano=planoDeAcao(e.respostas);
   const sec=el('section'); sec.append(el('h1',null,'Plano de ação até 17/03/2027'));
-  sec.append(el('p',null,`Empresa: ${e.nome}. Faltam ${plano.diasAtePrazo} dias para o prazo final; a fiscalização específica começa em 18/03/2027.`));
+  sec.append(el('p',null,plano.diasAtePrazo>=0?`Empresa: ${e.nome}. Faltam ${plano.diasAtePrazo} dias para o prazo final; a fiscalização específica começa em 18/03/2027.`:`Empresa: ${e.nome}. O prazo final venceu há ${-plano.diasAtePrazo} dias; a fiscalização específica começou em 18/03/2027.`));
   for(const f of plano.fases){
     const box=el('div','fase');
     box.append(el('h3',null,`Fase ${f.fase} — ${f.nome}`));

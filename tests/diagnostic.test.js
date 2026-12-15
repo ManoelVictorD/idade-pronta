@@ -66,3 +66,16 @@ describe('auditoria 13/12',()=>{
     expect(checklistMarkdown(c)).not.toContain('[Pague aqui](https://golpe.example)');
   });
 });
+
+describe('auditoria quíntupla 15/12 — id regenerado sem colisão', () => {
+  it('ids x, x-2, x não colidem na importação', () => {
+    const v = validarImportacao({ versao: 1, empresas: [
+      { id: 'x', nome: 'A', tipo: 'jogos', respostas: {} },
+      { id: 'x-2', nome: 'B', tipo: 'jogos', respostas: {} },
+      { id: 'x', nome: 'C', tipo: 'jogos', respostas: {} },
+    ] });
+    expect(v.ok).toBe(true);
+    const ids = v.empresas.map((e) => e.id);
+    expect(new Set(ids).size).toBe(3);
+  });
+});
