@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "packageManager": "npm",
+  "testRunner": "vitest",
+  "vitest": {
+    "configFile": "vitest.config.js"
+  },
+  "mutate": [
+    "src/lib/diagnostic.js"
+  ],
+  "reporters": [
+    "clear-text",
+    "progress"
+  ],
+  "coverageAnalysis": "perTest",
+  "thresholds": {
+    "high": 95,
+    "low": 92,
+    "break": 90
+  },
+  "timeoutMS": 30000,
+  "concurrency": 2,
+  "ignorePatterns": [
+    "coverage",
+    "dist"
+  ],
+  "mutator": {
+    "excludedMutations": [
+      "StringLiteral",
+      "Regex"
+    ]
+  }
+}

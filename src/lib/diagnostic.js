@@ -67,6 +67,10 @@ export function calcularScore(respostas){
   return { score, respondidas, total:PERGUNTAS.length, cobertura:Math.round(100*respondidas/PERGUNTAS.length), porDimensao:porDim };
 }
 export function nivelProntidao(score,cobertura){
+  // Entrada inválida/fora da faixa nunca vira "pronto" nem "crítico" por
+  // acidente de comparação com NaN: é diagnóstico incompleto.
+  if(!Number.isFinite(score)||!Number.isFinite(cobertura)||score<0||score>100||cobertura<0||cobertura>100)
+    return {id:'incompleto',rotulo:'Diagnóstico incompleto',descricao:'Score ou cobertura inválidos — responda o questionário para um retrato confiável.'};
   if(cobertura<50) return {id:'incompleto',rotulo:'Diagnóstico incompleto',descricao:'Responda ao menos metade das perguntas para um retrato confiável.'};
   if(score>=85&&cobertura>=80) return {id:'pronto',rotulo:'Pronto para a fiscalização',descricao:'Manter evidências, testes e revisão contínua até 17/03/2027.'};
   if(score>=85) return {id:'avancado',rotulo:'Avançado, com gaps',descricao:'Score alto, mas cobertura abaixo de 80%: responda o restante (inclusive os "não se aplica") antes de se declarar pronto.'};
@@ -89,14 +93,20 @@ export const FASES=[
 ];
 export function planoDeAcao(respostas, hojeISO){
   const gaps=listarGaps(respostas);
-  const hoje=typeof hojeISO==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(hojeISO)?hojeISO:new Date().toISOString().slice(0,10);
+  const hoje=dataValidaISO(hojeISO)?hojeISO:new Date().toISOString().slice(0,10);
   const fases=FASES.map(f=>({...f,itens:gaps.filter(g=>g.fase===f.fase),vencida:hoje>f.prazo,diasRestantes:diasEntre(hoje,f.prazo)}));
   fases[3].itens=[{id:'final',acao:'Revisão final com evidências organizadas; fiscalização específica começa em 18/03/2027.',status:'planejado'}];
   return { prazoFinal:PRAZO_FINAL, fiscalizacao:FISCALIZACAO, diasAtePrazo:diasEntre(hoje,PRAZO_FINAL), fases };
 }
+// Data ISO de calendário real: 2027-02-30 NÃO vira 02/03 em silêncio.
+export function dataValidaISO(iso){
+  if(typeof iso!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
+  const t=Date.parse(iso+'T00:00:00Z');
+  return !Number.isNaN(t)&&new Date(t).toISOString().slice(0,10)===iso;
+}
 export function diasEntre(a,b){
+  if(!dataValidaISO(a)||!dataValidaISO(b)) return null;
   const pa=Date.parse(a+'T00:00:00Z'), pb=Date.parse(b+'T00:00:00Z');
-  if(Number.isNaN(pa)||Number.isNaN(pb)) return null;
   return Math.round((pb-pa)/86400000);
 }
 export function gerarChecklist(empresa,tipoId,respostas){
@@ -107,17 +117,22 @@ export function gerarChecklist(empresa,tipoId,respostas){
     itens:PERGUNTAS.map(p=>({id:p.id,pergunta:p.texto,status:r[p.id]??'sem-resposta',acao:p.acao,dimensao:p.dim})) };
 }
 export function checklistMarkdown(c){
-  const linhas=[`# Checklist de prontidão — ${String(c.empresa).replace(/([\[\]()\\*_#`])/g,'\\$1')}`,'',`- Serviço: ${c.tipo} (risco-base: ${c.riscoBase})`,`- Score: ${c.score}/100 · Cobertura: ${c.cobertura}% · Nível: ${c.nivel}`,`- Prazo de adaptação: ${c.prazoFinal} · Fiscalização específica a partir de ${FISCALIZACAO}`,'','> Diagnóstico orientativo — não é parecer jurídico. Fonte: Guia ANPD de aferição de idade (09/12/2026).',''];
+  const escMd=(v)=>String(v??'').replace(/([\\`*_[\]()#+\-|>])/g,'\\$1');
+  const linhas=[`# Checklist de prontidão — ${escMd(c.empresa)}`,'',`- Serviço: ${escMd(c.tipo)} (risco-base: ${escMd(c.riscoBase)})`,`- Score: ${c.score}/100 · Cobertura: ${c.cobertura}% · Nível: ${escMd(c.nivel)}`,`- Prazo de adaptação: ${c.prazoFinal} · Fiscalização específica a partir de ${FISCALIZACAO}`,'','> Diagnóstico orientativo — não é parecer jurídico. Fonte: Guia ANPD de aferição de idade (09/12/2026).',''];
   for(const i of c.itens) linhas.push(`- [${i.status==='sim'?'x':' '}] (${i.status}) ${i.pergunta}`+(i.status==='sim'?'':`\n  - Ação: ${i.acao}`));
   return linhas.join('\n')+'\n';
 }
 export function checklistCSV(c){
-  const esc=v=>'"'+String(v).replaceAll('"','""')+'"';
-  return ['id,dimensao,status,pergunta,acao',...c.itens.map(i=>[i.id,i.dimensao,i.status,esc(i.pergunta),esc(i.acao)].join(','))].join('\n')+'\n';
+  // Aspas + anti formula-injection (= + - @ no início ganha apóstrofo).
+  const esc=v=>{const t=String(v??'');return '"'+(/^[=+\-@\t\r]/.test(t)?"'"+t:t).replaceAll('"','""')+'"';};
+  return ['id,dimensao,status,pergunta,acao',...c.itens.map(i=>[esc(i.id),esc(i.dimensao),esc(i.status),esc(i.pergunta),esc(i.acao)].join(','))].join('\n')+'\n';
 }
 export function textoSeguro(v,max=200){
   if(typeof v!=='string') return '';
-  return v.replace(/[\u0000-\u001f\u007f<>]/g,'').trim().slice(0,max);
+  // Controles, bidi/zero-width (disfarce visual) e HTML fora; corte por
+  // code point para nunca partir um par substituto (emoji) ao meio.
+  const limpo=v.replace(/[\u0000-\u001f\u007f<>\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,'').trim();
+  return [...limpo].slice(0,max).join('');
 }
 export function validarImportacao(obj){
   if(!obj||typeof obj!=='object'||Array.isArray(obj)) return {ok:false,erro:'Arquivo inválido: esperado um objeto JSON.'};

@@ -47,4 +47,4 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Conformidade LGPD | evidência | THREAT-MODEL + minimização (B7/catálogo linha 29) |
 | Firmware/HIL | N/A | sem firmware/hardware |
 
-GAPs abertos nesta data (dono Pôti, prazo 2026-12-21): Acessibilidade, Visual/regressão, Performance, Carga, Estresse, Soak, Spike, Pentest, Mutação, Property-based, Snapshot, Compatibilidade, Dispositivo, Responsivo, Offline/PWA, Caos/resiliência, i18n.
+Elevação 16/12/2026: coverage lib 100/98/100/100 com threshold 98/95/98/98, mutação Stryker no núcleo (score medido 94,80 em 16/12/2026; break 90 ratchet), propriedades/axe/snapshot/performance em tests/elevacao.test.js, CSV/markdown injection e datas estritas corrigidos. GAPs restantes nomeados: Carga, Estresse, Soak, Spike, Pentest, Compatibilidade, Dispositivo, Responsivo, Offline/PWA (teste automatizado do SW), Caos/resiliência, i18n.

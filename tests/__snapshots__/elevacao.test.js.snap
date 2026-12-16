@@ -1,0 +1,49 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`integração, snapshot, performance, axe > snapshot estrutural do checklist demo 1`] = `
+"# Checklist de prontidão — Conecta Demo \\(rede social\\)
+
+- Serviço: Rede social / comunidade (risco-base: alto)
+- Score: 29/100 · Cobertura: 44% · Nível: Diagnóstico incompleto
+- Prazo de adaptação: 2027-03-17 · Fiscalização específica a partir de 2027-03-18
+
+> Diagnóstico orientativo — não é parecer jurídico. Fonte: Guia ANPD de aferição de idade (09/12/2026).
+
+- [ ] (parcial) Vocês mapearam conteúdos, funcionalidades e riscos para crianças e adolescentes?
+  - Ação: Mapear riscos por funcionalidade (abordagem baseada em risco do Guia).
+- [ ] (nao) O nível de risco (baixo/médio/alto) está classificado e documentado?
+  - Ação: Classificar e documentar o nível de risco de cada funcionalidade.
+- [ ] (parcial) Conteúdo proibido a menores de 18 está separado do apenas inadequado?
+  - Ação: Separar proibido (verificação confiável) de inadequado (medida proporcional).
+- [ ] (nao) Há mecanismo de aferição além da autodeclaração de idade?
+  - Ação: Substituir autodeclaração isolada — o Guia a considera não confiável.
+- [ ] (nao) O mecanismo é proporcional ao risco (verificação/estimativa/inferência em camadas)?
+  - Ação: Escolher verificação, estimativa ou inferência conforme o risco; camadas quando necessário.
+- [ ] (sem-resposta) Acurácia, robustez e confiabilidade foram testadas (incl. tentativas de burla)?
+  - Ação: Testar acurácia/robustez e resistência a burla; registrar resultados.
+- [ ] (parcial) A aferição coleta o mínimo de dados (faixa etária, não identidade completa)?
+  - Ação: Minimizar: aferir faixa etária sem revelar quem a pessoa é.
+- [ ] (sem-resposta) Há base legal, retenção curta e descarte dos dados de aferição definidos?
+  - Ação: Definir base legal, retenção e descarte; atualizar RIPD/registros LGPD.
+- [ ] (sem-resposta) Dados de aferição nunca são usados para publicidade/perfilamento?
+  - Ação: Vedar uso secundário (publicidade/perfilamento) por política e por código.
+- [ ] (sem-resposta) Há alternativa acessível para quem não tem documento ou falha na estimativa?
+  - Ação: Oferecer rota alternativa inclusiva, sem excluir por falta de documento.
+- [ ] (sem-resposta) Viés/discriminação do mecanismo foi avaliado (idade, raça, deficiência etc.)?
+  - Ação: Avaliar viés e impacto discriminatório; corrigir disparidades.
+- [ ] (sem-resposta) O usuário é informado sobre como a aferição funciona e suas consequências?
+  - Ação: Publicar explicação clara do mecanismo, dados usados e consequências.
+- [ ] (sem-resposta) Procedimentos e testes estão documentados e auditáveis?
+  - Ação: Documentar procedimentos, testes e decisões para auditoria.
+- [ ] (parcial) Responsabilidades com lojas de apps/SO e fornecedores estão mapeadas (sinais de idade)?
+  - Ação: Mapear cadeia (art. 15): quem afere primeiro, sinais via API segura.
+- [ ] (sem-resposta) Fornecedores de aferição têm contrato, segurança e limites de uso definidos?
+  - Ação: Contratar fornecedor com cláusulas de segurança, minimização e auditoria.
+- [ ] (parcial) Há responsável nomeado (DPO/owner) e cronograma até 17/03/2027?
+  - Ação: Nomear responsável e fechar cronograma com marcos até 17/03/2027.
+- [ ] (sem-resposta) Canal de suporte/revisão para aferição incorreta está previsto?
+  - Ação: Criar canal de revisão humana para erro de aferição.
+- [ ] (sem-resposta) Interoperabilidade com sinais de idade de terceiros foi avaliada?
+  - Ação: Avaliar interoperabilidade (um dos seis requisitos gerais do decreto).
+"
+`;

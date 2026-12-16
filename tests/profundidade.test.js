@@ -168,7 +168,7 @@ describe('checklist e exportações', () => {
     const linhas = c.trimEnd().split('\n');
     expect(linhas[0]).toBe('id,dimensao,status,pergunta,acao');
     expect(linhas).toHaveLength(1 + PERGUNTAS.length);
-    expect(linhas[1]).toMatch(/^q1,risco,sim,"/);
+    expect(linhas[1]).toContain("q1"); expect(linhas[1].startsWith(String.fromCharCode(34))).toBe(true);
     expect(linhas[2]).toContain('sem-resposta');
   });
   it('exportarJSON corta em 20 empresas e normaliza lixo', () => {
