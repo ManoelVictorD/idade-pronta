@@ -61,7 +61,7 @@ function questionario(){
     for(const v of ['sim','parcial','nao','na']){
       const b=el('button',null,nomes[v]); b.type='button'; b.setAttribute('aria-pressed',String(e.respostas[p.id]===v));
       b.dataset.pergunta=p.id; b.dataset.valor=v;
-      b.addEventListener('click',()=>{ e.respostas[p.id]=v; salvar(); render(); document.querySelector(`button[data-pergunta="${p.id}"][data-valor="${v}"]`)?.focus(); });
+      b.addEventListener('click',()=>{ e.respostas[p.id]=v; salvar(); render(); /** @type {HTMLElement|null} */ (document.querySelector(`button[data-pergunta="${p.id}"][data-valor="${v}"]`))?.focus(); });
       ops.append(b);
     }
     box.append(ops); sec.append(box);

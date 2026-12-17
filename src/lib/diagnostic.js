@@ -95,7 +95,7 @@ export function planoDeAcao(respostas, hojeISO){
   const gaps=listarGaps(respostas);
   const hoje=dataValidaISO(hojeISO)?hojeISO:new Date().toISOString().slice(0,10);
   const fases=FASES.map(f=>({...f,itens:gaps.filter(g=>g.fase===f.fase),vencida:hoje>f.prazo,diasRestantes:diasEntre(hoje,f.prazo)}));
-  fases[3].itens=[{id:'final',acao:'Revisão final com evidências organizadas; fiscalização específica começa em 18/03/2027.',status:'planejado'}];
+  fases[3].itens=/** @type {any[]} */ ([{id:'final',acao:'Revisão final com evidências organizadas; fiscalização específica começa em 18/03/2027.',status:'planejado'}]);
   return { prazoFinal:PRAZO_FINAL, fiscalizacao:FISCALIZACAO, diasAtePrazo:diasEntre(hoje,PRAZO_FINAL), fases };
 }
 // Data ISO de calendário real: 2027-02-30 NÃO vira 02/03 em silêncio.
