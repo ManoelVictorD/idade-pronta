@@ -48,3 +48,13 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Firmware/HIL | N/A | sem firmware/hardware |
 
 Elevação 16/12/2026: coverage lib 100/98/100/100 com threshold 98/95/98/98, mutação Stryker no núcleo (score medido 94,80 em 16/12/2026; break 90 ratchet), propriedades/axe/snapshot/performance em tests/elevacao.test.js, CSV/markdown injection e datas estritas corrigidos. GAPs restantes nomeados: Carga, Estresse, Soak, Spike, Pentest, Compatibilidade, Dispositivo, Responsivo, Offline/PWA (teste automatizado do SW), Caos/resiliência, i18n.
+
+Correção auditoria quíntupla 17/12/2026 (frente D): regressão visual real
+`scripts/visual-regression.mjs` (screenshot desktop 1440x900 + tablet
+768x1024 + mobile 390x844, diff de blocos contra baseline versionada em
+`tests/visual-baselines/`, overflow/console reprovam, job console-check do
+CI), performance budget medido `scripts/performance-budget.mjs` + teto
+ratchet em `scripts/performance-budget.json` (dist 42137 bytes/gzip 21098
+medidos +15%), estados carregando/vazio/erro em `tests/estados-ui.test.js`
+(placeholder carregando no HTML, nenhum gap, importação inválida com
+recuperação). Screenshots dos 3 viewports olhados: sem sobreposição/corte.
