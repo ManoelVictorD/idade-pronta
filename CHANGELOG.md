@@ -1,5 +1,10 @@
 # Changelog
 
+## [Não lançado]
+
+### Adicionado
+- Elevações ESP-01–21 aplicadas (2026-12-18): molde universal de especialistas, catálogo de boas práticas por disciplina, release fechada com SBOM/atestação, acessibilidade de teclado e transversal de repositório.
+
 ## 1.0.1 — 2026-12-16 (elevação)
 - Profundidade de testes: propriedades com seed fixo, bordas inválidas, axe, snapshot, performance, frescor de prazos; coverage com threshold e mutação Stryker no núcleo.
 - Correções: datas de calendário estritas, nível inválido vira incompleto (nunca pronto/crítico por NaN), CSV formula-injection e markdown injection neutralizados, textoSeguro sem bidi/zero-width.
