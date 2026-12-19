@@ -6,6 +6,10 @@
 
 **Demo:** https://manoelvictord.github.io/idade-pronta/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## A dor
 
 Em 09/12/2026 a ANPD publicou o Guia Orientativo sobre Mecanismos de Aferição de Idade. Fornecedores têm até 17/03/2027 (um ano de vigência do ECA Digital) para se adaptar; a fiscalização específica das soluções de aferição começa em 18/03/2027. A maioria das empresas não sabe nem por onde começar: aferir ou não? verificação, estimativa ou inferência? o que a loja de apps já faz por mim? O Idade Pronta transforma o Guia em perguntas respondíveis em minutos — sem tocar em dado de criança nenhuma.
