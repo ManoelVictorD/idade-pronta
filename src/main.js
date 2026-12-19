@@ -39,12 +39,12 @@ function resumo(){
   const e=atual(); const s=calcularScore(e.respostas); const nivel=nivelProntidao(s.score,s.cobertura); const plano=planoDeAcao(e.respostas);
   const grade=el('div','grade');
   const c1=el('div','cartao'); c1.append(el('h3',null,'Score de prontidão'),el('div','numero',`${s.score}/100`));
-  const barra=el('div','barra'); barra.setAttribute('role','progressbar'); barra.setAttribute('aria-valuenow',String(s.score)); barra.setAttribute('aria-valuemin','0'); barra.setAttribute('aria-valuemax','100'); const fill=el('i'); fill.style.width=s.score+'%'; barra.append(fill); c1.append(barra,el('p',null,`${nivel.rotulo} — ${nivel.descricao}`));
+  const barra=el('div','barra'); barra.setAttribute('role','progressbar'); barra.setAttribute('aria-label','Score de prontidão'); barra.setAttribute('aria-valuetext',s.score+' de 100'); barra.setAttribute('aria-valuenow',String(s.score)); barra.setAttribute('aria-valuemin','0'); barra.setAttribute('aria-valuemax','100'); const fill=el('i'); fill.style.width=s.score+'%'; barra.append(fill); c1.append(barra,el('p',null,`${nivel.rotulo} — ${nivel.descricao}`));
   const c2=el('div','cartao'); c2.append(el('h3',null,'Cobertura do diagnóstico'),el('div','numero',`${s.cobertura}%`),el('p',null,`${s.respondidas} de ${s.total} perguntas respondidas. Risco-base do serviço: ${riscoDoServico(e.tipo)}.`));
   const c3=el('div','cartao'); c3.append(el('h3',null,'Prazo final'),el('div','numero',plano.diasAtePrazo>=0?`${plano.diasAtePrazo} dias`:'vencido'),el('p',null,'Adaptação até 17/03/2027; fiscalização específica da aferição a partir de 18/03/2027 (Guia ANPD, 09/12/2026).'));
   grade.append(c1,c2,c3);
   const dims=el('div','cartao'); dims.append(el('h3',null,'Score por dimensão'));
-  const tab=el('table'); const thead=el('tr'); for(const h of ['Dimensão','Score']) thead.append(el('th',null,h)); tab.append(thead);
+  const tab=el('table'); tab.tabIndex=0; tab.setAttribute('role','region'); tab.setAttribute('aria-label','Score por dimensão, rolável horizontalmente'); const thead=el('tr'); for(const h of ['Dimensão','Score']) thead.append(el('th',null,h)); tab.append(thead);
   for(const d of DIMENSOES){ const tr=el('tr'); tr.append(el('td',null,d.nome),el('td',null,s.porDimensao[d.id].score===null?'sem respostas':s.porDimensao[d.id].score+'/100')); tab.append(tr); }
   dims.append(tab);
   const frag=document.createDocumentFragment(); frag.append(grade,dims); return frag;
