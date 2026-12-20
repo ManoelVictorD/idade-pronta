@@ -1,1 +1,89 @@
-{"background_color": "#FFFBF5", "description": "Prontidão ECA Digital e aferição de idade (Guia ANPD): score, gaps e plano até 17/03/2027 — tudo local.", "display": "standalone", "icons": [{"purpose": "any", "sizes": "192x192", "src": "icons/icon-192.png", "type": "image/png"}, {"purpose": "any", "sizes": "512x512", "src": "icons/icon-512.png", "type": "image/png"}, {"purpose": "maskable", "sizes": "512x512", "src": "icons/maskable-512.png", "type": "image/png"}], "lang": "pt-BR", "name": "Idade Pronta", "orientation": "portrait", "scope": "./", "short_name": "Idade Pronta", "start_url": "./", "theme_color": "#6D28D9"}
+{
+  "background_color": "#FFFBF5",
+  "description": "Prontidão ECA Digital e aferição de idade (Guia ANPD): score, gaps e plano até 17/03/2027 — tudo local.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "Idade Pronta",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "Idade Pronta",
+  "start_url": "./",
+  "theme_color": "#6D28D9",
+  "shortcuts": [
+    {
+      "name": "Diagnóstico de prontidão",
+      "short_name": "Diagnóstico",
+      "description": "Responder o questionário de aferição de idade",
+      "url": "./#/",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Plano de ação",
+      "short_name": "Plano",
+      "description": "Ver gaps e plano até o prazo",
+      "url": "./#/plano",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Fontes oficiais",
+      "short_name": "Fontes",
+      "description": "Ver as fontes do ECA Digital e da ANPD",
+      "url": "./#/fontes",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/desktop.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Tela principal no computador"
+    },
+    {
+      "src": "screenshots/celular.jpg",
+      "sizes": "390x844",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Tela principal no celular"
+    }
+  ]
+}
