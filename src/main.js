@@ -1,13 +1,44 @@
+import { ehCifrado, lerCifrado, removerCifrado, salvarCifrado } from './lib/cofre.js';
 import { TIPOS_SERVICO, PERGUNTAS, DIMENSOES, EMPRESAS_DEMO, calcularScore, nivelProntidao, listarGaps, planoDeAcao, gerarChecklist, checklistMarkdown, checklistCSV, exportarJSON, validarImportacao, textoSeguro, riscoDoServico } from './lib/diagnostic.js';
 
 const CHAVE='idade-pronta-v1';
-let empresas=carregar();
-let atualId=empresas[0]?.id;
-function carregar(){
-  try{ const bruto=localStorage.getItem(CHAVE); if(bruto){ const v=validarImportacao(JSON.parse(bruto)); if(v.ok&&v.empresas.length) return v.empresas; } }catch{ /* dado local corrompido: volta ao demo */ }
-  return structuredClone(EMPRESAS_DEMO);
+// ESP-13: estado persistido só cifrado (AES-GCM, src/lib/cofre.js).
+// Legado em claro carrega e migra na primeira gravação; envelope
+// cifrado decifra de forma assíncrona sem ser sobrescrito antes.
+const COFRE_DB='cofre-idade-pronta';
+let persistenciaPronta=true;
+function brutoSalvo(){ try{ return localStorage.getItem(CHAVE); }catch{ return null; } }
+function empresasDeTexto(texto){
+  try{ const v=validarImportacao(JSON.parse(texto)); if(v.ok&&v.empresas.length) return v.empresas; }catch{ /* dado local corrompido: volta ao demo */ }
+  return null;
 }
-function salvar(){ try{ localStorage.setItem(CHAVE,exportarJSON(empresas)); }catch{ toast('Não consegui salvar neste aparelho (armazenamento cheio/indisponível). Exporte o JSON.'); } }
+function carregarClaro(){
+  const bruto=brutoSalvo();
+  if(bruto&&ehCifrado(bruto)){ persistenciaPronta=false; return null; }
+  return bruto?empresasDeTexto(bruto):null;
+}
+let empresas=carregarClaro()??structuredClone(EMPRESAS_DEMO);
+let atualId=empresas[0]?.id;
+let filaSalvar=Promise.resolve();
+function salvar(){
+  if(!persistenciaPronta) return;
+  const texto=exportarJSON(empresas);
+  filaSalvar=filaSalvar.then(async()=>{
+    if(!await salvarCifrado(localStorage,CHAVE,texto,COFRE_DB)) toast('Não consegui salvar cifrado neste aparelho (armazenamento cheio/indisponível). Exporte o JSON.');
+  });
+}
+function apagarDados(){
+  if(!confirm('Apagar os dados deste aparelho? O texto cifrado e a chave serão removidos.')) return;
+  persistenciaPronta=false;
+  filaSalvar=filaSalvar.then(async()=>{
+    await removerCifrado(localStorage,CHAVE,COFRE_DB);
+    empresas=structuredClone(EMPRESAS_DEMO);
+    atualId=empresas[0]?.id;
+    persistenciaPronta=true;
+    render();
+    toast('Dados deste aparelho apagados.');
+  });
+}
 function atual(){ return empresas.find(e=>e.id===atualId)??empresas[0]; }
 const app=document.getElementById('app');
 function el(tag,classe,texto){ const n=document.createElement(tag); if(classe)n.className=classe; if(texto!==undefined)n.textContent=texto; return n; }
@@ -80,7 +111,8 @@ function gapsEExportar(){
   const b1=el('button','primario','Exportar checklist (Markdown)'); b1.addEventListener('click',()=>baixar('checklist-idade-pronta.md',checklistMarkdown(c),'text/markdown'));
   const b2=el('button',null,'Exportar checklist (CSV)'); b2.addEventListener('click',()=>baixar('checklist-idade-pronta.csv',checklistCSV(c),'text/csv'));
   const b3=el('button',null,'Exportar empresas (JSON)'); b3.addEventListener('click',()=>baixar('idade-pronta.json',exportarJSON(empresas),'application/json'));
-  botoes.append(b1,b2,b3); sec.append(botoes);
+  const b5=el('button',null,'Apagar dados deste aparelho'); b5.addEventListener('click',apagarDados);
+  botoes.append(b1,b2,b3,b5); sec.append(botoes);
   const lab=el('label',null,'Importar JSON exportado'); lab.htmlFor='importar'; sec.append(lab);
   const ta=el('textarea'); ta.id='importar'; ta.maxLength=200000; ta.placeholder='Cole aqui o JSON exportado…'; sec.append(ta);
   const b4=el('button',null,'Importar');
@@ -128,5 +160,14 @@ function render(){
   else paginaDiagnostico();
 }
 window.addEventListener('hashchange',render);
+if(brutoSalvo()&&!ehCifrado(brutoSalvo())) salvar();
+if(!persistenciaPronta){
+  lerCifrado(localStorage,CHAVE,COFRE_DB).then((texto)=>{
+    const carregadas=texto?empresasDeTexto(texto):null;
+    if(carregadas){ empresas=carregadas; atualId=empresas[0]?.id; }
+    persistenciaPronta=true;
+    render();
+  });
+}
 render();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js').catch(()=>{}); }
