@@ -47,7 +47,7 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Conformidade LGPD | evidência | THREAT-MODEL + minimização (B7/catálogo linha 29) |
 | Firmware/HIL | N/A | sem firmware/hardware |
 
-Elevação 16/12/2026: coverage lib 100/98/100/100 com threshold 98/95/98/98, mutação Stryker no núcleo (score medido 94,80 em 16/12/2026; break 90 ratchet), propriedades/axe/snapshot/performance em tests/elevacao.test.js, CSV/markdown injection e datas estritas corrigidos. GAPs restantes nomeados: Carga, Estresse, Soak, Spike, Pentest, Compatibilidade, Dispositivo, Responsivo, Offline/PWA (teste automatizado do SW), Caos/resiliência, i18n.
+Elevação 16/12/2026: coverage lib 100/98/100/100 com threshold 98/95/98/98, mutação Stryker no núcleo (score medido 94,80 em 16/12/2026; break 90 ratchet), propriedades/axe/snapshot/performance em tests/elevacao.test.js, CSV/markdown injection e datas estritas corrigidos. As camadas Carga, Estresse, Soak, Spike, Pentest, Compatibilidade, Dispositivo, Responsivo, Offline/PWA, Caos/resiliência e i18n foram fechadas na resolução ESP-14 de 2026-12-21 registrada abaixo, com teste executando no CI (tests/esp14-qa.test.js); a tabela acima já reflete o estado fechado.
 
 Correção auditoria quíntupla 17/12/2026 (frente D): regressão visual real
 `scripts/visual-regression.mjs` (screenshot desktop 1440x900 + tablet
@@ -62,3 +62,6 @@ recuperação). Screenshots dos 3 viewports olhados: sem sobreposição/corte.
 ## Resolução ESP-14 QA — 2026-12-21 (ordem do Manoel: tudo integral)
 
 Linhas GAP fechadas nesta passada: 17 (13 com teste novo executando no CI, 4 com evidência real já existente citada na linha, 0 N/A justificado por superfície inexistente). Nenhuma linha virou evidência sem teste executando ou artefato/job citado.
+
+Fechamento 2026-12-23 (frente D): linha historica da elevacao de
+16/12 alinhada a resolucao ESP-14 de 21/12; nenhuma camada aberta.

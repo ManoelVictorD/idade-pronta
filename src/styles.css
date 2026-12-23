@@ -58,3 +58,31 @@ img,video,canvas,svg{max-width:100%}
    main para o rodapé não ser empurrado quando o conteúdo substitui o
    estado de carregamento. */
 main{min-height:100dvh}
+
+/* ESP-16 (2026-12-23): modo de cores forcadas do sistema. Estado,
+   foco e selecao nunca dependem so de cor de fundo ou sombra:
+   borda, contorno e estilo de linha em cores do sistema. */
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  a { color: LinkText; }
+  button, input, select, textarea {
+    border: 1px solid ButtonText; color: ButtonText; background: Canvas;
+  }
+  button:disabled, input:disabled, select:disabled {
+    color: GrayText; border-color: GrayText;
+  }
+  .selo,
+  .cartao,
+  .aviso,
+  .opcoes,
+  #toast {
+    border: 1px solid CanvasText; color: CanvasText; background: Canvas;
+    forced-color-adjust: auto;
+  }
+  .barra { border: 1px solid CanvasText; background: Canvas; }
+  .fase { border: 1px solid CanvasText; }
+  [aria-current], [aria-selected="true"], [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+  svg, canvas { forced-color-adjust: auto; }
+}
