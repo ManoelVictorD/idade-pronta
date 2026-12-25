@@ -1,13 +1,13 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`integração, snapshot, performance, axe > snapshot estrutural do checklist demo 1`] = `
-"# Checklist de prontidão — Conecta Demo \\(rede social\\)
+"# Checklist de prontidão, Conecta Demo \\(rede social\\)
 
 - Serviço: Rede social / comunidade (risco-base: alto)
 - Score: 29/100 · Cobertura: 44% · Nível: Diagnóstico incompleto
 - Prazo de adaptação: 2027-03-17 · Fiscalização específica a partir de 2027-03-18
 
-> Diagnóstico orientativo — não é parecer jurídico. Fonte: Guia ANPD de aferição de idade (09/12/2026).
+> Diagnóstico orientativo, não é parecer jurídico. Fonte: Guia ANPD de aferição de idade (09/12/2026).
 
 - [ ] (parcial) Vocês mapearam conteúdos, funcionalidades e riscos para crianças e adolescentes?
   - Ação: Mapear riscos por funcionalidade (abordagem baseada em risco do Guia).
@@ -16,7 +16,7 @@ exports[`integração, snapshot, performance, axe > snapshot estrutural do check
 - [ ] (parcial) Conteúdo proibido a menores de 18 está separado do apenas inadequado?
   - Ação: Separar proibido (verificação confiável) de inadequado (medida proporcional).
 - [ ] (nao) Há mecanismo de aferição além da autodeclaração de idade?
-  - Ação: Substituir autodeclaração isolada — o Guia a considera não confiável.
+  - Ação: Substituir autodeclaração isolada, o Guia a considera não confiável.
 - [ ] (nao) O mecanismo é proporcional ao risco (verificação/estimativa/inferência em camadas)?
   - Ação: Escolher verificação, estimativa ou inferência conforme o risco; camadas quando necessário.
 - [ ] (sem-resposta) Acurácia, robustez e confiabilidade foram testadas (incl. tentativas de burla)?

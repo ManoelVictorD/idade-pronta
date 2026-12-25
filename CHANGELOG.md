@@ -2,6 +2,9 @@
 
 ## [Não lançado]
 
+### Corrigido
+- Snapshot estrutural e baselines visuais atualizados após a remoção de travessão do texto visível, com capturas do CI revisadas e teto de diff intacto (auditoria quíntupla de 2026-12-25).
+
 ### Adicionado
 - Elevações ESP-01–21 aplicadas (2026-12-18): molde universal de especialistas, catálogo de boas práticas por disciplina, release fechada com SBOM/atestação, acessibilidade de teclado e transversal de repositório.
 
