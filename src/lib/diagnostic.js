@@ -27,7 +27,7 @@ export const PERGUNTAS = [
   { id:'q1', dim:'risco', peso:3, texto:'Vocês mapearam conteúdos, funcionalidades e riscos para crianças e adolescentes?', acao:'Mapear riscos por funcionalidade (abordagem baseada em risco do Guia).', fase:1 },
   { id:'q2', dim:'risco', peso:3, texto:'O nível de risco (baixo/médio/alto) está classificado e documentado?', acao:'Classificar e documentar o nível de risco de cada funcionalidade.', fase:1 },
   { id:'q3', dim:'risco', peso:2, texto:'Conteúdo proibido a menores de 18 está separado do apenas inadequado?', acao:'Separar proibido (verificação confiável) de inadequado (medida proporcional).', fase:1 },
-  { id:'q4', dim:'mecanismo', peso:3, texto:'Há mecanismo de aferição além da autodeclaração de idade?', acao:'Substituir autodeclaração isolada — o Guia a considera não confiável.', fase:2 },
+  { id:'q4', dim:'mecanismo', peso:3, texto:'Há mecanismo de aferição além da autodeclaração de idade?', acao:'Substituir autodeclaração isolada, o Guia a considera não confiável.', fase:2 },
   { id:'q5', dim:'mecanismo', peso:3, texto:'O mecanismo é proporcional ao risco (verificação/estimativa/inferência em camadas)?', acao:'Escolher verificação, estimativa ou inferência conforme o risco; camadas quando necessário.', fase:2 },
   { id:'q6', dim:'mecanismo', peso:2, texto:'Acurácia, robustez e confiabilidade foram testadas (incl. tentativas de burla)?', acao:'Testar acurácia/robustez e resistência a burla; registrar resultados.', fase:3 },
   { id:'q7', dim:'privacidade', peso:3, texto:'A aferição coleta o mínimo de dados (faixa etária, não identidade completa)?', acao:'Minimizar: aferir faixa etária sem revelar quem a pessoa é.', fase:2 },
@@ -70,13 +70,13 @@ export function nivelProntidao(score,cobertura){
   // Entrada inválida/fora da faixa nunca vira "pronto" nem "crítico" por
   // acidente de comparação com NaN: é diagnóstico incompleto.
   if(!Number.isFinite(score)||!Number.isFinite(cobertura)||score<0||score>100||cobertura<0||cobertura>100)
-    return {id:'incompleto',rotulo:'Diagnóstico incompleto',descricao:'Score ou cobertura inválidos — responda o questionário para um retrato confiável.'};
+    return {id:'incompleto',rotulo:'Diagnóstico incompleto',descricao:'Score ou cobertura inválidos, responda o questionário para um retrato confiável.'};
   if(cobertura<50) return {id:'incompleto',rotulo:'Diagnóstico incompleto',descricao:'Responda ao menos metade das perguntas para um retrato confiável.'};
   if(score>=85&&cobertura>=80) return {id:'pronto',rotulo:'Pronto para a fiscalização',descricao:'Manter evidências, testes e revisão contínua até 17/03/2027.'};
   if(score>=85) return {id:'avancado',rotulo:'Avançado, com gaps',descricao:'Score alto, mas cobertura abaixo de 80%: responda o restante (inclusive os "não se aplica") antes de se declarar pronto.'};
   if(score>=60) return {id:'avancado',rotulo:'Avançado, com gaps',descricao:'Feche os gaps restantes antes de 17/03/2027.'};
   if(score>=35) return {id:'em-andamento',rotulo:'Em andamento',descricao:'Há base, mas itens críticos ainda faltam.'};
-  return {id:'critico',rotulo:'Crítico — começar já',descricao:'Sem os fundamentos, o risco na fiscalização a partir de 18/03/2027 é alto.'};
+  return {id:'critico',rotulo:'Crítico, começar já',descricao:'Sem os fundamentos, o risco na fiscalização a partir de 18/03/2027 é alto.'};
 }
 export function listarGaps(respostas){
   const r=normalizarRespostas(respostas);
@@ -118,7 +118,7 @@ export function gerarChecklist(empresa,tipoId,respostas){
 }
 export function checklistMarkdown(c){
   const escMd=(v)=>String(v??'').replace(/([\\`*_[\]()#+\-|>])/g,'\\$1');
-  const linhas=[`# Checklist de prontidão — ${escMd(c.empresa)}`,'',`- Serviço: ${escMd(c.tipo)} (risco-base: ${escMd(c.riscoBase)})`,`- Score: ${c.score}/100 · Cobertura: ${c.cobertura}% · Nível: ${escMd(c.nivel)}`,`- Prazo de adaptação: ${c.prazoFinal} · Fiscalização específica a partir de ${FISCALIZACAO}`,'','> Diagnóstico orientativo — não é parecer jurídico. Fonte: Guia ANPD de aferição de idade (09/12/2026).',''];
+  const linhas=[`# Checklist de prontidão, ${escMd(c.empresa)}`,'',`- Serviço: ${escMd(c.tipo)} (risco-base: ${escMd(c.riscoBase)})`,`- Score: ${c.score}/100 · Cobertura: ${c.cobertura}% · Nível: ${escMd(c.nivel)}`,`- Prazo de adaptação: ${c.prazoFinal} · Fiscalização específica a partir de ${FISCALIZACAO}`,'','> Diagnóstico orientativo, não é parecer jurídico. Fonte: Guia ANPD de aferição de idade (09/12/2026).',''];
   for(const i of c.itens) linhas.push(`- [${i.status==='sim'?'x':' '}] (${i.status}) ${i.pergunta}`+(i.status==='sim'?'':`\n  - Ação: ${i.acao}`));
   return linhas.join('\n')+'\n';
 }

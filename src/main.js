@@ -48,7 +48,7 @@ function baixar(nome,conteudo,tipo){ const a=document.createElement('a'); a.href
 function cabecalhoEmpresa(){
   const wrap=el('section','cartao');
   wrap.append(el('h2',null,'Empresa (demo local, multi-empresa)'));
-  wrap.append(el('p',null,'Contas são só demonstração local neste aparelho — nenhum dado real de criança é pedido, coletado ou enviado. Nunca.'));
+  wrap.append(el('p',null,'Contas são só demonstração local neste aparelho, nenhum dado real de criança é pedido, coletado ou enviado. Nunca.'));
   const lab=el('label',null,'Empresa ativa'); lab.htmlFor='empresa'; wrap.append(lab);
   const sel=el('select'); sel.id='empresa';
   for(const e of empresas){ const o=el('option',null,e.nome); o.value=e.id; if(e.id===atualId)o.selected=true; sel.append(o); }
@@ -56,7 +56,7 @@ function cabecalhoEmpresa(){
   wrap.append(sel);
   const lab2=el('label',null,'Tipo de serviço'); lab2.htmlFor='tipo'; wrap.append(lab2);
   const sel2=el('select'); sel2.id='tipo';
-  for(const t of TIPOS_SERVICO){ const o=el('option',null,`${t.nome} — risco-base ${t.riscoBase}`); o.value=t.id; if(t.id===atual().tipo)o.selected=true; sel2.append(o); }
+  for(const t of TIPOS_SERVICO){ const o=el('option',null,`${t.nome}, risco-base ${t.riscoBase}`); o.value=t.id; if(t.id===atual().tipo)o.selected=true; sel2.append(o); }
   sel2.addEventListener('change',()=>{ atual().tipo=sel2.value; salvar(); render(); });
   wrap.append(sel2);
   const lab3=el('label',null,'Nova empresa demo (nome fictício)'); lab3.htmlFor='nova'; wrap.append(lab3);
@@ -70,7 +70,7 @@ function resumo(){
   const e=atual(); const s=calcularScore(e.respostas); const nivel=nivelProntidao(s.score,s.cobertura); const plano=planoDeAcao(e.respostas);
   const grade=el('div','grade');
   const c1=el('div','cartao'); c1.append(el('h3',null,'Score de prontidão'),el('div','numero',`${s.score}/100`));
-  const barra=el('div','barra'); barra.setAttribute('role','progressbar'); barra.setAttribute('aria-label','Score de prontidão'); barra.setAttribute('aria-valuetext',s.score+' de 100'); barra.setAttribute('aria-valuenow',String(s.score)); barra.setAttribute('aria-valuemin','0'); barra.setAttribute('aria-valuemax','100'); const fill=el('i'); fill.style.width=s.score+'%'; barra.append(fill); c1.append(barra,el('p',null,`${nivel.rotulo} — ${nivel.descricao}`));
+  const barra=el('div','barra'); barra.setAttribute('role','progressbar'); barra.setAttribute('aria-label','Score de prontidão'); barra.setAttribute('aria-valuetext',s.score+' de 100'); barra.setAttribute('aria-valuenow',String(s.score)); barra.setAttribute('aria-valuemin','0'); barra.setAttribute('aria-valuemax','100'); const fill=el('i'); fill.style.width=s.score+'%'; barra.append(fill); c1.append(barra,el('p',null,`${nivel.rotulo}, ${nivel.descricao}`));
   const c2=el('div','cartao'); c2.append(el('h3',null,'Cobertura do diagnóstico'),el('div','numero',`${s.cobertura}%`),el('p',null,`${s.respondidas} de ${s.total} perguntas respondidas. Risco-base do serviço: ${riscoDoServico(e.tipo)}.`));
   const c3=el('div','cartao'); c3.append(el('h3',null,'Prazo final'),el('div','numero',plano.diasAtePrazo>=0?`${plano.diasAtePrazo} dias`:'vencido'),el('p',null,'Adaptação até 17/03/2027; fiscalização específica da aferição a partir de 18/03/2027 (Guia ANPD, 09/12/2026).'));
   grade.append(c1,c2,c3);
@@ -82,7 +82,7 @@ function resumo(){
 }
 function questionario(){
   const e=atual(); const sec=el('section'); sec.append(el('h2',null,'Questionário de prontidão'));
-  sec.append(el('p',null,'Responda sobre a governança da empresa — nunca sobre uma criança real. “Não se aplica” sai do cálculo.'));
+  sec.append(el('p',null,'Responda sobre a governança da empresa, nunca sobre uma criança real. “Não se aplica” sai do cálculo.'));
   const nomes={sim:'Sim',parcial:'Parcial',nao:'Não',na:'Não se aplica'};
   for(const p of PERGUNTAS){
     const box=el('div','pergunta');
@@ -124,7 +124,7 @@ function paginaDiagnostico(){
   const hero=el('section','hero');
   hero.append(el('h1',null,'Sua empresa está pronta para aferir idade sem expor criança nenhuma?'));
   hero.append(el('p',null,'O Guia Orientativo da ANPD sobre Mecanismos de Aferição de Idade (09/12/2026) detalha quando e como aferir a idade no ECA Digital: abordagem baseada em risco, verificação/estimativa/inferência, seis requisitos gerais e adaptação até 17/03/2027. Este diagnóstico transforma isso em score, gaps e plano de ação.'));
-  const aviso=el('div','aviso','Aviso: diagnóstico orientativo de prontidão — não é parecer jurídico nem substitui análise do caso concreto por profissional habilitado. Nunca informe dado real de criança aqui.');
+  const aviso=el('div','aviso','Aviso: diagnóstico orientativo de prontidão, não é parecer jurídico nem substitui análise do caso concreto por profissional habilitado. Nunca informe dado real de criança aqui.');
   app.replaceChildren(hero,aviso,cabecalhoEmpresa(),resumo(),questionario(),gapsEExportar());
 }
 function paginaPlano(){
@@ -133,7 +133,7 @@ function paginaPlano(){
   sec.append(el('p',null,plano.diasAtePrazo>=0?`Empresa: ${e.nome}. Faltam ${plano.diasAtePrazo} dias para o prazo final; a fiscalização específica começa em 18/03/2027.`:`Empresa: ${e.nome}. O prazo final venceu há ${-plano.diasAtePrazo} dias; a fiscalização específica começou em 18/03/2027.`));
   for(const f of plano.fases){
     const box=el('div','fase');
-    box.append(el('h3',null,`Fase ${f.fase} — ${f.nome}`));
+    box.append(el('h3',null,`Fase ${f.fase}, ${f.nome}`));
     const p=el('p'); const sp=el('span',f.vencida?'prazo vencida':'prazo',`Prazo: ${f.prazo.split('-').reverse().join('/')}${f.vencida?' (vencida)':` (${f.diasRestantes} dias)`}`); p.append(sp); box.append(p);
     if(!f.itens.length) box.append(el('p',null,'Nenhum item pendente nesta fase.'));
     const ul=el('ul'); for(const i of f.itens) ul.append(el('li',null,i.acao)); box.append(ul);
@@ -144,10 +144,10 @@ function paginaPlano(){
 function paginaFontes(){
   const sec=el('section','cartao'); sec.append(el('h1',null,'Fontes e limites honestos'));
   const itens=[
-    'ANPD, “ANPD publica Guia sobre Mecanismos de Aferição de Idade e estende prazo para plataformas se adaptarem”, gov.br, publicado em 09/12/2026 — adaptação até 17/03/2027, fiscalização específica a partir de 18/03/2027, seis requisitos gerais (proporcionalidade; acurácia, robustez e confiabilidade; privacidade; inclusão e não discriminação; transparência e auditabilidade; interoperabilidade).',
-    'Lei nº 15.211/2025 (ECA Digital), em vigor desde 17/03/2026, e Decreto nº 12.880/2026 (regulamentador) — citados conforme as fontes de 09–10/12/2026; confira sempre o texto oficial vigente.',
-    'Análises de 09–10/12/2026 (Mattos Filho, Pinheiro Neto, Felsberg) usadas só como apoio de leitura: risco baixo/médio/alto, autodeclaração não confiável, cadeia do art. 15 (lojas de apps/SO aferem primeiro e fornecem sinais).',
-    'A verificar: detalhes finos do Guia (tabelas, requisitos por tecnologia) devem ser conferidos no documento oficial da ANPD antes de qualquer decisão — este app não reproduz o Guia inteiro.',
+    'ANPD, “ANPD publica Guia sobre Mecanismos de Aferição de Idade e estende prazo para plataformas se adaptarem”, gov.br, publicado em 09/12/2026, adaptação até 17/03/2027, fiscalização específica a partir de 18/03/2027, seis requisitos gerais (proporcionalidade; acurácia, robustez e confiabilidade; privacidade; inclusão e não discriminação; transparência e auditabilidade; interoperabilidade).',
+    'Lei nº 15.211/2025 (ECA Digital), em vigor desde 17/03/2026, e Decreto nº 12.880/2026 (regulamentador), citados conforme as fontes de 09 a 10/12/2026; confira sempre o texto oficial vigente.',
+    'Análises de 09 a 10/12/2026 (Mattos Filho, Pinheiro Neto, Felsberg) usadas só como apoio de leitura: risco baixo/médio/alto, autodeclaração não confiável, cadeia do art. 15 (lojas de apps/SO aferem primeiro e fornecem sinais).',
+    'A verificar: detalhes finos do Guia (tabelas, requisitos por tecnologia) devem ser conferidos no documento oficial da ANPD antes de qualquer decisão, este app não reproduz o Guia inteiro.',
     'Limites: score é heurística de prontidão, não certificação; contas são demo local; nenhum dado de criança é coletado; nada é enviado a servidor.',
   ];
   const ul=el('ul'); for(const i of itens) ul.append(el('li',null,i)); sec.append(ul);
