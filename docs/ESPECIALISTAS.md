@@ -112,3 +112,21 @@ desativado e falha a corrigir na mesma passada, nunca estado aceito.
 | AUD-09 Cetico | PASSA | Diff conferido contra as classes; nada enfraquecido nem suprimido |
 
 Operacao: procedimento em [RUNBOOK.md](RUNBOOK.md) (ESP-20, 2026-12-23).
+
+## A187 em 28/12/2026: ESP-08 a ESP-14
+
+Passada diária sobre o diagnóstico local de prontidão para aferição de idade, base lida antes da aplicação e
+HEAD remoto conferido antes do push. ESP-08 N/A nomeado: nenhum Electron
+real neste repo, dependência nem empacotamento de desktop, molde em
+documentação não é superfície. ESP-09 N/A nomeado: nenhum firmware nem
+dispositivo neste repo, nenhuma interface de rede ou depuração de
+dispositivo para desativar. ESP-10 N/A fundamentado: aplicação estática local servida como arquivo, sem processo servidor próprio, decisão com números próprios e gatilho em docs/SLO.md. ESP-11 N/A nomeado: busca no código
+não achou redirecionamento controlado por parâmetro ou entrada; o único
+destino de navegação programática, quando existe, é a própria página no
+frame-buster, sem destino externo vindo de entrada. ESP-12 PASSA:
+docs/BUILD-CONFIG.md novo, amarrado aos 11 workflows reais e
+às ferramentas neles presentes, com achados triados. ESP-13 PASSA:
+encarregado pelo tratamento indicado no PRIVACY.md a partir do fluxo
+real, pelo canal já existente no projeto. ESP-14 PASSA: teste novo
+baseado em lista de verificação sobre nível de prontidão por score e cobertura, com lista e cobertura
+declaradas no próprio teste e rodando na suíte do repo.
