@@ -155,9 +155,11 @@ function paginaFontes(){
 }
 function render(){
   const rota=location.hash||'#/';
-  if(rota.startsWith('#/plano')) paginaPlano();
-  else if(rota.startsWith('#/fontes')) paginaFontes();
-  else paginaDiagnostico();
+  // ESP-16 (WCAG 2.4.2): cada vista tem titulo proprio e descritivo,
+  // para a aba e o leitor de tela dizerem onde a pessoa esta.
+  if(rota.startsWith('#/plano')){ document.title='Plano de ação de aferição de idade: Idade Pronta'; paginaPlano(); }
+  else if(rota.startsWith('#/fontes')){ document.title='Fontes e limites do Guia da ANPD: Idade Pronta'; paginaFontes(); }
+  else { document.title='Diagnóstico de prontidão ECA Digital: Idade Pronta'; paginaDiagnostico(); }
 }
 window.addEventListener('hashchange',render);
 if(brutoSalvo()&&!ehCifrado(brutoSalvo())) salvar();
@@ -170,4 +172,4 @@ if(!persistenciaPronta){
   });
 }
 render();
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js').catch(()=>{}); }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js').catch(()=>{ /* ESP-17: sem service worker o diagnóstico segue online; nada é prometido offline. */ }); }

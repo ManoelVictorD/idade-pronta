@@ -126,3 +126,15 @@ própria página (ESP-11 N/A). Entraram de verdade: docs/BUILD-CONFIG.md
 amarrado aos workflows reais (ESP-12), encarregado indicado no
 PRIVACY.md pelo canal já divulgado (ESP-13) e teste de lista de
 verificação das fronteiras do nível de prontidão (ESP-14).
+
+## ESP-15 a ESP-21 (2026-12-29)
+
+| Prática | Veredito | Evidência nesta passada |
+|---|---|---|
+| ESP-15 imagem responsiva | N/A | Busca por img, picture e fundo raster nas páginas: nenhum elemento de imagem de conteúdo; a captura da interface vive só no README, fora da página, e o restante é vetor e texto. Sem essa superfície, srcset e sizes não têm onde atuar. |
+| ESP-16 título por vista | PASSA | As três rotas ganharam título próprio em src/main.js: diagnóstico, plano de ação e fontes e limites, trocados a cada mudança de rota. |
+| ESP-17 exceção não ignorada | PASSA | O registro do service worker deixou de engolir a falha em silêncio e passou a declarar no lugar que, sem ele, o diagnóstico segue online; o arquivo ilegível do check-links também ficou declarado. |
+| ESP-18 ambiente documentado | PASSA | .env.example novo com CHROME_PATH, CHROMIUM_EXECUTABLE, ESP14_ROOT e CI, sem valor real; .gitignore passou a barrar .env e variantes, abrindo exceção só para o exemplo. |
+| ESP-19 revisão de dependência | PASSA | Conferido no ci.yml: job só em pull_request, fail-on-severity high e action fixada por SHA completo. |
+| ESP-20 alerta acionável | PASSA | Critério de chamado próprio gravado no docs/SLO.md, amarrado ao prazo de adaptação e ao risco de declarar prontidão sem cobertura. |
+| ESP-21 esquema de modelo | N/A | Nenhum treino nem inferência executada aqui: a palavra inferência no código nomeia um dos métodos de aferição do Guia da ANPD avaliados pelo diagnóstico, não um modelo servido. O cálculo é regra declarada, sem dado de treino. |

@@ -19,3 +19,17 @@ código morto. Gatilho de revisão: ao nascer servidor, daemon, worker ou
 transporte residente, o encerramento gracioso com parada de aceite,
 drenagem e prazo declarado entra no mesmo commit que cria o processo,
 com teste executável do sinal.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-29)
+
+Chamar uma pessoa só quando três condições aparecerem juntas: urgência
+de verdade, uma ação que ela consiga executar agora e impacto visível
+para quem usa o diagnóstico. Neste produto, isso acontece se o score
+passar a afirmar prontidão com cobertura baixa perto do prazo de
+adaptação de 17/03/2027, porque a empresa pode se declarar pronta sem
+estar; se alguma tela sugerir coletar dado de criança para aferir
+idade, contrariando a promessa de não coletar; ou se o plano de ação
+sumir com gaps já respondidos. Fora disso, oscilação de captura visual
+e aviso de dependência sem exploração conhecida ficam em registro, sem
+acordar ninguém: alerta que não pede decisão vira ruído e esconde o
+chamado que importa.

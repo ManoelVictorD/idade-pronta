@@ -5,3 +5,8 @@ coverage/
 *.log
 .stryker-tmp/
 visual-actual/
+
+# Ambiente local nunca versionado; so o exemplo sem valor real.
+.env
+.env.*
+!.env.example
