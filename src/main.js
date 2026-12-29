@@ -155,9 +155,9 @@ function paginaFontes(){
 }
 function render(){
   const rota=location.hash||'#/';
-  if(rota.startsWith('#/plano')){ document.title='Plano de ação: Idade Pronta'; paginaPlano(); }
-  else if(rota.startsWith('#/fontes')){ document.title='Fontes e limites: Idade Pronta'; paginaFontes(); }
-  else { document.title='Diagnóstico ECA Digital: Idade Pronta'; paginaDiagnostico(); }
+  const i=rota.startsWith('#/plano')?1:rota.startsWith('#/fontes')?2:0;
+  document.title=['Diagnóstico ECA Digital','Plano de ação','Fontes e limites'][i]+': Idade Pronta';
+  [paginaDiagnostico,paginaPlano,paginaFontes][i]();
 }
 window.addEventListener('hashchange',render);
 if(brutoSalvo()&&!ehCifrado(brutoSalvo())) salvar();
