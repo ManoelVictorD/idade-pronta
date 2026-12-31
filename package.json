@@ -1,7 +1,7 @@
 {
   "description": "Diagnóstico de prontidão ECA Digital / Guia ANPD de aferição de idade (09/12/2026): questionário por tipo de serviço, score, gaps, plano até 17/03/2027 e checklist exportável — demo local multi-empresa, sem coletar dado de criança.",
   "devDependencies": {
-    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/core": "^10.2.0",
     "@stryker-mutator/vitest-runner": "^10.1.1",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
